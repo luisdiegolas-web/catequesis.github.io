@@ -1,0 +1,1746 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Biblia y Jesucristo — Recorrido interactivo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --papiro:#F3EBDA;
+    --papiro-osc:#E8DCC2;
+    --tinta:#2E2419;
+    --tinta-suave:#5C4E3D;
+    --terracota:#B5583A;
+    --terracota-osc:#8C3F27;
+    --lapislazuli:#2C5A73;
+    --lapislazuli-osc:#1D3E4F;
+    --oro:#B8923F;
+    --verde-oliva:#5E6B3F;
+    --linea:#C9B995;
+    --blanco-calido:#FBF7EE;
+    --sombra-suave: 0 2px 10px rgba(46,36,25,0.12);
+  }
+  *{box-sizing:border-box;}
+  html,body{
+    margin:0;padding:0;
+    background:var(--papiro);
+    color:var(--tinta);
+    font-family:'Source Sans 3', sans-serif;
+    width:100%;
+    overflow-x:hidden;
+  }
+  body{
+    background-image:
+      radial-gradient(circle at 15% 20%, rgba(184,146,63,0.06), transparent 40%),
+      radial-gradient(circle at 85% 75%, rgba(44,90,115,0.05), transparent 45%);
+  }
+  h1,h2,h3,.titulo{
+    font-family:'Fraunces', serif;
+    color:var(--tinta);
+    font-weight:600;
+    letter-spacing:-0.01em;
+  }
+  .app-shell{
+    max-width:1100px;
+    margin:0 auto;
+    padding:0 24px 64px;
+    position:relative;
+  }
+  /* ---------- Encabezado / navegación ---------- */
+  .top-bar{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:22px 0 14px;
+    border-bottom:1px solid var(--linea);
+    margin-bottom:8px;
+    flex-wrap:wrap;
+    gap:12px;
+  }
+  .marca{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    cursor:pointer;
+    user-select:none;
+  }
+  .marca .sello{
+    width:34px;height:34px;
+    border-radius:50%;
+    background:var(--terracota);
+    display:flex;align-items:center;justify-content:center;
+    color:var(--blanco-calido);
+    font-family:'Fraunces',serif;
+    font-weight:700;
+    font-size:16px;
+    flex-shrink:0;
+  }
+  .marca .texto-marca{
+    font-family:'Fraunces',serif;
+    font-size:18px;
+    font-weight:600;
+    line-height:1.15;
+  }
+  .marca .texto-marca span{
+    display:block;
+    font-family:'Source Sans 3',sans-serif;
+    font-size:11px;
+    font-weight:600;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--tinta-suave);
+  }
+  nav.pestañas{
+    display:flex;
+    gap:6px;
+    flex-wrap:wrap;
+  }
+  nav.pestañas button{
+    font-family:'Source Sans 3',sans-serif;
+    font-size:13.5px;
+    font-weight:600;
+    padding:8px 14px;
+    border-radius:20px;
+    border:1px solid transparent;
+    background:transparent;
+    color:var(--tinta-suave);
+    cursor:pointer;
+    transition:all .15s ease;
+    white-space:nowrap;
+  }
+  nav.pestañas button:hover{
+    background:var(--papiro-osc);
+    color:var(--tinta);
+  }
+  nav.pestañas button.activo{
+    background:var(--tinta);
+    color:var(--blanco-calido);
+    border-color:var(--tinta);
+  }
+  /* ---------- Vistas ---------- */
+  .vista{display:none;animation:aparecer .35s ease;}
+  .vista.activa{display:block;}
+  @keyframes aparecer{
+    from{opacity:0; transform:translateY(6px);}
+    to{opacity:1; transform:translateY(0);}
+  }
+  /* ---------- Utilidades comunes ---------- */
+  .eyebrow{
+    font-size:12.5px;
+    font-weight:700;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--terracota-osc);
+    margin:0 0 8px;
+  }
+  .card{
+    background:var(--blanco-calido);
+    border:1px solid var(--linea);
+    border-radius:14px;
+    box-shadow:var(--sombra-suave);
+  }
+  .boton{
+    font-family:'Source Sans 3',sans-serif;
+    font-weight:600;
+    font-size:14px;
+    padding:10px 20px;
+    border-radius:8px;
+    border:1.5px solid var(--tinta);
+    background:transparent;
+    color:var(--tinta);
+    cursor:pointer;
+    transition:all .15s ease;
+  }
+  .boton:hover{background:var(--tinta);color:var(--blanco-calido);}
+  .boton.primario{
+    background:var(--terracota);
+    border-color:var(--terracota);
+    color:var(--blanco-calido);
+  }
+  .boton.primario:hover{
+    background:var(--terracota-osc);
+    border-color:var(--terracota-osc);
+  }
+  ::selection{background:var(--oro); color:var(--tinta);}
+  a{color:var(--lapislazuli);}
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important;}
+  }
+</style>
+</head>
+<body>
+
+<div class="app-shell">
+  <header class="top-bar">
+    <div class="marca" onclick="irAVista('inicio')" role="button" tabindex="0" aria-label="Ir a inicio">
+      <div class="sello">BJ</div>
+      <div class="texto-marca">Biblia y Jesucristo<span>Recorrido interactivo</span></div>
+    </div>
+    <nav class="pestañas" id="nav-pestañas">
+      <button data-vista="inicio">Inicio</button>
+      <button data-vista="linea-tiempo">Línea de tiempo</button>
+      <button data-vista="mapa">Mapa</button>
+      <button data-vista="semana-santa">Semana Santa</button>
+      <button data-vista="juego-libros">Clasifica los libros</button>
+      <button data-vista="juego-protagonistas">AT o NT</button>
+    </nav>
+  </header>
+
+  <main id="contenedor-vistas">
+
+    <!-- =================== VISTA: INICIO =================== -->
+    <section class="vista activa" id="vista-inicio">
+      <div class="inicio-hero">
+        <p class="eyebrow">Un recorrido interactivo</p>
+        <h1 class="inicio-titulo">De Abraham al sepulcro vacío,<br>un recorrido por la Biblia</h1>
+        <p class="inicio-sub">Un recorrido para explorar,
+        ubicar y poner a prueba lo que sabes sobre la Historia de la Salvación:
+        su geografía, su cronología y sus protagonistas.</p>
+      </div>
+
+      <div class="inicio-grid">
+        <article class="inicio-card" onclick="irAVista('linea-tiempo')" tabindex="0">
+          <div class="inicio-card-icono" style="background:var(--terracota)">
+            <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M2 11h18M6 5v12M16 5v12" stroke="#FBF7EE" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </div>
+          <h3>Línea de tiempo</h3>
+          <p>De los patriarcas a la Resurrección: recorre los grandes hitos y su fecha aproximada.</p>
+          <span class="inicio-card-cta">Explorar la línea de tiempo →</span>
+        </article>
+
+        <article class="inicio-card" onclick="irAVista('mapa')" tabindex="0">
+          <div class="inicio-card-icono" style="background:var(--lapislazuli)">
+            <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M11 20s7-7.4 7-12.6A7 7 0 0 0 4 7.4C4 12.6 11 20 11 20Z" stroke="#FBF7EE" stroke-width="1.6"/><circle cx="11" cy="7.4" r="2.4" stroke="#FBF7EE" stroke-width="1.6"/></svg>
+          </div>
+          <h3>Mapa de Israel, Palestina y Egipto</h3>
+          <p>Ubicá el Éxodo, las zonas de Palestina y los lugares clave de la vida de Jesús.</p>
+          <span class="inicio-card-cta">Explorar el mapa →</span>
+        </article>
+
+        <article class="inicio-card" onclick="irAVista('semana-santa')" tabindex="0">
+          <div class="inicio-card-icono" style="background:var(--terracota-osc)">
+            <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M11 2.5v17M6 7.5h10" stroke="#FBF7EE" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </div>
+          <h3>La Semana Santa día por día</h3>
+          <p>De la entrada en Jerusalén al sepulcro vacío: acompañemos a Jesús en su sufrimiento.</p>
+          <span class="inicio-card-cta">Recorrer la semana →</span>
+        </article>
+
+        <article class="inicio-card" onclick="irAVista('juego-libros')" tabindex="0">
+          <div class="inicio-card-icono" style="background:var(--oro)">
+            <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M3 4.5h6.5a2 2 0 0 1 2 2V19a1.5 1.5 0 0 0-1.5-1.5H3z" stroke="#2E2419" stroke-width="1.6" stroke-linejoin="round"/><path d="M19 4.5h-6.5a2 2 0 0 0-2 2V19a1.5 1.5 0 0 1 1.5-1.5H19z" stroke="#2E2419" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          </div>
+          <h3>Clasifica los libros</h3>
+          <p>Arrastra cada libro a su clasificación.</p>
+          <span class="inicio-card-cta">Jugar →</span>
+        </article>
+
+        <article class="inicio-card" onclick="irAVista('juego-protagonistas')" tabindex="0">
+          <div class="inicio-card-icono" style="background:var(--verde-oliva)">
+            <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><circle cx="8" cy="7" r="3" stroke="#FBF7EE" stroke-width="1.6"/><path d="M2.5 19c0-3 2.5-5.5 5.5-5.5s5.5 2.5 5.5 5.5" stroke="#FBF7EE" stroke-width="1.6" stroke-linecap="round"/><circle cx="16" cy="6" r="2.2" stroke="#FBF7EE" stroke-width="1.6"/><path d="M12.5 13.2c.7-1 1.9-1.7 3.5-1.7 2.4 0 4.3 1.9 4.3 4.3" stroke="#FBF7EE" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </div>
+          <h3>¿Antiguo o Nuevo Testamento?</h3>
+          <p>Clasifica a los protagonistas según el Testamento al que pertenecen.</p>
+          <span class="inicio-card-cta">Jugar →</span>
+        </article>
+      </div>
+
+      <!-- div class="inicio-nota">
+        <p><strong>Próximamente:</strong> más juegos y actividades se irán agregando a este recorrido.</p>
+      </div-->
+    </section>
+
+    <!-- =================== VISTA: LÍNEA DE TIEMPO =================== -->
+    <section class="vista" id="vista-linea-tiempo">
+      <p class="eyebrow">De Abraham a la resurrección</p>
+      <h2 class="vista-titulo">Línea de tiempo</h2>
+      <p class="vista-sub">Toca cada hito para ver de qué se trata. Los eventos están ordenados
+      cronológicamente, aunque las fechas del Antiguo Testamento son siempre aproximadas.</p>
+
+      <div class="lt-filtros" id="lt-filtros"></div>
+
+      <div class="lt-wrapper">
+        <div class="lt-eje" id="lt-eje"></div>
+        <div class="lt-pista" id="lt-pista"></div>
+      </div>
+
+      <div class="lt-detalle card" id="lt-detalle">
+        <p class="lt-detalle-vacio">Elige un hito de la línea de tiempo para ver los detalles acá.</p>
+      </div>
+    </section>
+
+    <!-- =================== VISTA: MAPA =================== -->
+    <section class="vista" id="vista-mapa">
+      <p class="eyebrow">Geografía de la salvación</p>
+      <h2 class="vista-titulo">Israel, Palestina y Egipto</h2>
+      <p class="vista-sub">Un mapa esquemático de la región. Toca cada marcador para conocer su
+      importancia en la historia bíblica — desde el recorrido del Éxodo hasta los lugares
+      de la vida de Jesús.</p>
+
+      <div class="mapa-filtros" id="mapa-filtros"></div>
+
+      <div class="mapa-layout">
+        <div class="mapa-lienzo card" id="mapa-lienzo"></div>
+        <div class="mapa-detalle card" id="mapa-detalle">
+          <p class="lt-detalle-vacio">Elige un lugar del mapa para ver los detalles acá.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================== VISTA: JUEGO - CLASIFICA LOS LIBROS =================== -->
+    <section class="vista" id="vista-juego-libros">
+      <p class="eyebrow">Los 73 libros de la Biblia</p>
+      <h2 class="vista-titulo">Clasifica los libros</h2>
+      <p class="vista-sub" id="jl-descripcion">Arrastra cada libro hacia la sección a la que
+      pertenece. También puedes tocar un libro y luego tocar la sección de destino.</p>
+
+      <div class="jl-selector-testamento" id="jl-selector-testamento">
+        <button class="jl-test-btn activo" data-testamento="AT">Antiguo Testamento <span>46 libros</span></button>
+        <button class="jl-test-btn" data-testamento="NT">Nuevo Testamento <span>27 libros</span></button>
+      </div>
+
+      <div class="juego-toolbar">
+        <div class="juego-marcador" id="jl-marcador">0 / 0 correctos</div>
+        <div class="juego-botones">
+          <button class="boton" onclick="reiniciarJuegoLibros()">Reiniciar</button>
+          <button class="boton primario" id="jl-verificar" onclick="verificarJuegoLibros()">Verificar respuestas</button>
+        </div>
+      </div>
+
+      <div class="juego-bandeja card" id="jl-bandeja"></div>
+
+      <div class="juego-zonas" id="jl-zonas"></div>
+
+      <div class="juego-feedback" id="jl-feedback"></div>
+    </section>
+
+    <!-- =================== VISTA: JUEGO - PROTAGONISTAS AT/NT =================== -->
+    <section class="vista" id="vista-juego-protagonistas">
+      <p class="eyebrow">Protagonistas de la Biblia</p>
+      <h2 class="vista-titulo">¿Antiguo o Nuevo Testamento?</h2>
+      <p class="vista-sub">Arrastra cada nombre hacia el Testamento al que pertenece.
+      También puedes tocar un nombre y luego tocar la columna de destino.</p>
+
+      <div class="juego-toolbar">
+        <div class="juego-marcador" id="jp-marcador">0 / 0 correctos</div>
+        <div class="juego-botones">
+          <button class="boton" onclick="reiniciarJuegoProtagonistas()">Reiniciar</button>
+          <button class="boton primario" id="jp-verificar" onclick="verificarJuegoProtagonistas()">Verificar respuestas</button>
+        </div>
+      </div>
+
+      <div class="juego-bandeja card" id="jp-bandeja"></div>
+
+      <div class="juego-zonas juego-zonas-2col" id="jp-zonas"></div>
+
+      <div class="juego-feedback" id="jp-feedback"></div>
+    </section>
+
+    <!-- =================== VISTA: SEMANA SANTA =================== -->
+    <section class="vista" id="vista-semana-santa">
+      <p class="eyebrow">Los últimos días en Jerusalén</p>
+      <h2 class="vista-titulo">La Semana Santa día por día</h2>
+      <p class="vista-sub">Recorre en orden los acontecimientos de la última semana de Jesús,
+      tal como los presentan los evangelios. Cada hito indica su referencia bíblica.</p>
+
+      <div class="ss-filtros" id="ss-filtros"></div>
+
+      <div class="ss-aviso card">
+        <button class="ss-aviso-toggle" id="ss-aviso-toggle" aria-expanded="false">
+          <span class="ss-aviso-icono">?</span>
+          <span>¿Fue la Última Cena un jueves? Una cronología discutida</span>
+          <span class="ss-aviso-flecha">▾</span>
+        </button>
+        <div class="ss-aviso-cuerpo" id="ss-aviso-cuerpo" hidden>
+          <p>La distribución por días que ves acá sigue la <strong>cronología tradicional</strong>,
+          que sitúa la Última Cena el jueves por la noche y la crucifixión el viernes. Es la que
+          está atestiguada desde el siglo II y la que estructura la liturgia de la Iglesia.</p>
+          <p>Sin embargo, hay un problema que los estudiosos discuten desde hace siglos: los
+          <strong>evangelios sinópticos</strong> presentan la Última Cena como la cena pascual,
+          mientras que el <strong>evangelio de Juan</strong> sitúa la muerte de Jesús en el día de
+          la Preparación, es decir, <em>antes</em> de que comenzara la Pascua oficial.</p>
+          <p>Para resolverlo, la exegeta francesa <strong>Annie Jaubert</strong> propuso en
+          <em>La date de la Cène</em> (1957) que Jesús habría celebrado la Pascua según el
+          <strong>calendario solar de 364 días</strong> —el del libro de los Jubileos y de la
+          comunidad de Qumrán—, en el que la Pascua caía siempre en el mismo día de la semana.
+          Según esa reconstrucción, la <strong>Última Cena habría sido el martes por la noche</strong>,
+          y la crucifixión seguiría siendo el viernes, coincidiendo con la Pascua oficial de
+          Jerusalén. La tesis tiene dos atractivos: explicaría la discrepancia entre Juan y los
+          sinópticos, y daría más tiempo para los numerosos procesos y traslados que la cronología
+          tradicional comprime en una sola noche. Jaubert apoyaba además su propuesta en la
+          <em>Didascalia de los Apóstoles</em>, un escrito de comienzos del siglo III que sitúa la
+          Cena en martes.</p>
+          <p class="ss-aviso-cierre">Conviene saber que <strong>la mayoría de los exegetas
+          considera poco probable</strong> esta hipótesis, sobre todo porque resulta dudoso que
+          Jesús usara un calendario propio de Qumrán, y porque la tradición del jueves es muy
+          antigua y está mejor atestiguada. Se incluye acá como una discusión abierta y valiosa,
+          no como una alternativa equivalente.</p>
+        </div>
+      </div>
+
+      <div class="ss-timeline" id="ss-timeline"></div>
+    </section>
+
+  </main>
+</div>
+
+<style>
+  /* ---------- Semana Santa: filtros ---------- */
+  .ss-filtros{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px;}
+
+  /* ---------- Semana Santa: aviso cronología ---------- */
+  .ss-aviso{margin-bottom:28px; overflow:hidden;}
+  .ss-aviso-toggle{
+    width:100%; display:flex; align-items:center; gap:10px;
+    padding:14px 18px; background:transparent; border:0; cursor:pointer;
+    font-family:'Source Sans 3',sans-serif; font-size:14.5px; font-weight:600;
+    color:var(--tinta); text-align:left;
+  }
+  .ss-aviso-toggle:hover{background:var(--papiro-osc);}
+  .ss-aviso-icono{
+    flex-shrink:0; width:20px; height:20px; border-radius:50%;
+    background:var(--lapislazuli); color:var(--blanco-calido);
+    font-size:12px; font-weight:700; display:flex; align-items:center; justify-content:center;
+  }
+  .ss-aviso-flecha{margin-left:auto; color:var(--tinta-suave); transition:transform .2s ease;}
+  .ss-aviso-toggle[aria-expanded="true"] .ss-aviso-flecha{transform:rotate(180deg);}
+  .ss-aviso-cuerpo{padding:2px 18px 18px; border-top:1px solid var(--linea);}
+  .ss-aviso-cuerpo p{font-size:14px; line-height:1.65; color:var(--tinta); margin:14px 0 0;}
+  .ss-aviso-cierre{
+    background:var(--papiro-osc); border-left:3px solid var(--oro);
+    padding:12px 14px; border-radius:0 8px 8px 0;
+  }
+
+  /* ---------- Semana Santa: línea vertical ---------- */
+  .ss-timeline{position:relative; padding-left:34px;}
+  .ss-timeline::before{
+    content:''; position:absolute; left:9px; top:6px; bottom:6px;
+    width:2px; background:var(--linea);
+  }
+  .ss-dia{margin:0 0 10px; padding-top:14px; position:relative;}
+  .ss-dia-etiqueta{
+    font-family:'Fraunces',serif; font-size:18px; font-weight:600; color:var(--tinta);
+    margin:0 0 4px;
+  }
+  .ss-dia-etiqueta::before{
+    content:''; position:absolute; left:-34px; top:20px;
+    width:20px; height:20px; border-radius:50%;
+    background:var(--terracota); border:3px solid var(--papiro);
+  }
+  .ss-dia-sub{font-size:12.5px; color:var(--tinta-suave); margin:0 0 14px; font-style:italic;}
+
+  .ss-hito{
+    background:var(--blanco-calido); border:1px solid var(--linea); border-radius:14px;
+    box-shadow:var(--sombra-suave); margin-bottom:14px; overflow:hidden;
+    position:relative;
+  }
+  .ss-hito-toggle{
+    width:100%; display:flex; align-items:center; gap:12px;
+    padding:15px 18px; background:transparent; border:0; cursor:pointer;
+    text-align:left; font-family:'Fraunces',serif; font-size:16.5px; font-weight:600;
+    color:var(--tinta); transition:background .15s ease;
+  }
+  .ss-hito-toggle:hover{background:var(--papiro-osc);}
+  .ss-hito-toggle:focus-visible{outline:2px solid var(--oro); outline-offset:-3px;}
+  .ss-hito-titulo{flex:1;}
+  .ss-hito-flecha{
+    flex-shrink:0; color:var(--tinta-suave); font-size:13px;
+    transition:transform .2s ease;
+  }
+  .ss-hito-toggle[aria-expanded="true"]{background:var(--papiro-osc);}
+  .ss-hito-toggle[aria-expanded="true"] .ss-hito-flecha{transform:rotate(180deg);}
+  .ss-hito-contenido{
+    display:grid; grid-template-columns:170px 1fr;
+    border-top:1px solid var(--linea);
+  }
+  /* El atributo hidden debe ganarle al display:grid de arriba */
+  .ss-hito-contenido[hidden]{display:none;}
+  .ss-hito::before{
+    content:''; position:absolute; left:-29px; top:26px;
+    width:10px; height:10px; border-radius:50%;
+    background:var(--blanco-calido); border:2.5px solid var(--tinta-suave);
+  }
+  @media (max-width:620px){
+    .ss-hito-contenido{grid-template-columns:1fr;}
+    .ss-timeline{padding-left:26px;}
+    .ss-dia-etiqueta::before{left:-26px;}
+    .ss-hito::before{left:-21px;}
+  }
+  .ss-hito-figura{
+    background:var(--papiro-osc); min-height:150px;
+    display:flex; align-items:center; justify-content:center;
+    border-right:1px solid var(--linea);
+  }
+  @media (max-width:620px){
+    .ss-hito-figura{border-right:0; border-bottom:1px solid var(--linea); min-height:180px;}
+  }
+  .ss-hito-figura img{width:100%; height:100%; object-fit:cover; display:block;}
+  .ss-placeholder{
+    padding:14px 12px; text-align:center; font-size:11.5px; line-height:1.5;
+    color:var(--tinta-suave);
+  }
+  .ss-placeholder strong{display:block; color:var(--tinta); font-size:12px; margin-bottom:4px;}
+  .ss-placeholder em{display:block; margin-top:6px; opacity:.75; font-size:10.5px;}
+  .ss-hito-cuerpo{padding:18px 20px;}
+  .ss-hito-cuerpo h4{
+    font-family:'Fraunces',serif; font-size:17px; font-weight:600;
+    margin:0 0 8px; color:var(--tinta);
+  }
+  .ss-hito-cuerpo p{font-size:14px; line-height:1.6; color:var(--tinta); margin:0 0 10px;}
+  .ss-meta{display:flex; gap:8px; flex-wrap:wrap; align-items:center;}
+  .ss-cita{
+    font-size:11.5px; font-weight:600; color:var(--lapislazuli-osc);
+    background:rgba(44,90,115,0.08); padding:3px 9px; border-radius:10px;
+  }
+  .ss-entrega{
+    font-size:11.5px; font-weight:600; color:var(--terracota-osc);
+    background:rgba(181,88,58,0.10); padding:3px 9px; border-radius:10px;
+  }
+  .ss-dia.oculto{display:none;}
+
+  .juego-zonas-2col{grid-template-columns:1fr 1fr;}
+  @media (max-width:560px){.juego-zonas-2col{grid-template-columns:1fr;}}
+</style>
+
+<style>
+  .juego-toolbar{
+    display:flex; justify-content:space-between; align-items:center;
+    flex-wrap:wrap; gap:12px;
+    margin-bottom:16px;
+  }
+  .jl-selector-testamento{
+    display:flex; gap:10px; flex-wrap:wrap;
+    margin-bottom:18px;
+  }
+  .jl-test-btn{
+    font-family:'Source Sans 3',sans-serif;
+    font-size:14px; font-weight:600;
+    padding:10px 18px;
+    border-radius:10px;
+    border:1.5px solid var(--linea);
+    background:var(--blanco-calido);
+    color:var(--tinta-suave);
+    cursor:pointer;
+    transition:all .15s ease;
+    display:flex; align-items:center; gap:8px;
+  }
+  .jl-test-btn span{
+    font-size:12px; font-weight:600;
+    color:var(--tinta-suave);
+    background:var(--papiro-osc);
+    padding:2px 8px;
+    border-radius:10px;
+  }
+  .jl-test-btn:hover{border-color:var(--oro);}
+  .jl-test-btn.activo{
+    background:var(--tinta); border-color:var(--tinta); color:var(--blanco-calido);
+  }
+  .jl-test-btn.activo span{
+    background:rgba(251,247,238,0.18); color:var(--blanco-calido);
+  }
+  .juego-marcador{
+    font-weight:700; font-size:14.5px;
+    padding:6px 14px;
+    background:var(--papiro-osc);
+    border-radius:16px;
+  }
+  .juego-botones{display:flex; gap:10px;}
+  .juego-bandeja{
+    display:flex; flex-wrap:wrap; gap:10px;
+    padding:18px;
+    margin-bottom:20px;
+    min-height:64px;
+  }
+  .ficha-libro{
+    font-family:'Source Sans 3', sans-serif;
+    font-size:13.5px;
+    font-weight:600;
+    padding:9px 15px;
+    border-radius:20px;
+    background:var(--papiro);
+    border:1.5px solid var(--linea);
+    cursor:grab;
+    user-select:none;
+    transition:all .15s ease;
+  }
+  .ficha-libro:hover{border-color:var(--oro); background:var(--papiro-osc);}
+  .ficha-libro.seleccionada{
+    border-color:var(--terracota);
+    background:var(--terracota);
+    color:var(--blanco-calido);
+  }
+  .ficha-libro.arrastrando{opacity:0.4;}
+  .ficha-libro.correcta{border-color:var(--verde-oliva); background:rgba(94,107,63,0.14);}
+  .ficha-libro.incorrecta{border-color:var(--terracota); background:rgba(181,88,58,0.14);}
+
+  .juego-zonas{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));
+    gap:16px;
+  }
+  .zona-drop{
+    border:2px dashed var(--linea);
+    border-radius:14px;
+    padding:16px;
+    min-height:130px;
+    background:var(--blanco-calido);
+    transition:all .15s ease;
+  }
+  .zona-drop.sobrevuelo{
+    border-color:var(--oro);
+    background:var(--papiro-osc);
+  }
+  .zona-drop h4{
+    margin:0 0 10px;
+    font-size:14.5px;
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    color:var(--tinta);
+  }
+  .zona-drop .zona-fichas{
+    display:flex; flex-wrap:wrap; gap:8px;
+    min-height:36px;
+  }
+  .juego-feedback{
+    margin-top:18px;
+    font-size:14.5px;
+    font-weight:600;
+    min-height:22px;
+  }
+  .juego-feedback.ok{color:var(--verde-oliva);}
+  .juego-feedback.falta{color:var(--terracota-osc);}
+</style>
+
+<style>
+  .mapa-filtros{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;}
+  .mapa-layout{
+    display:grid;
+    grid-template-columns:minmax(280px, 1.4fr) minmax(240px, 1fr);
+    gap:20px;
+    align-items:start;
+  }
+  @media (max-width:760px){
+    .mapa-layout{grid-template-columns:1fr;}
+  }
+  .mapa-lienzo{
+    padding:14px;
+    overflow:hidden;
+  }
+  .mapa-lienzo svg{width:100%; height:auto; display:block;}
+  .mapa-marcador{cursor:pointer;}
+  .mapa-marcador circle.punto{
+    transition:r .15s ease;
+  }
+  .mapa-marcador:hover circle.punto, .mapa-marcador.activo circle.punto{
+    r:8;
+  }
+  .mapa-marcador.oculto{display:none;}
+  .mapa-etiqueta{
+    font-family:'Source Sans 3', sans-serif;
+    font-size:10.5px;
+    font-weight:600;
+    fill:var(--tinta);
+  }
+  .mapa-detalle{
+    padding:22px 24px;
+    min-height:180px;
+    position:sticky;
+    top:16px;
+  }
+  .mapa-detalle h3{font-size:19px; margin:0 0 8px;}
+  .mapa-detalle p.mapa-desc{font-size:14.5px; line-height:1.6; color:var(--tinta); margin:0;}
+  .mapa-detalle-eyebrow{
+    font-size:11.5px; font-weight:700; letter-spacing:0.06em; text-transform:uppercase;
+    color:var(--terracota-osc); margin-bottom:8px; display:block;
+  }
+</style>
+
+<style>
+  .vista-titulo{font-size:clamp(24px,3.4vw,32px); margin:2px 0 10px;}
+  .vista-sub{font-size:15px; color:var(--tinta-suave); line-height:1.6; max-width:680px; margin:0 0 22px;}
+
+  /* --- filtros de época --- */
+  .lt-filtros{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:22px;}
+  .lt-filtro-btn{
+    font-family:'Source Sans 3',sans-serif;
+    font-size:13px; font-weight:600;
+    padding:7px 14px;
+    border-radius:16px;
+    border:1px solid var(--linea);
+    background:var(--blanco-calido);
+    color:var(--tinta-suave);
+    cursor:pointer;
+    transition:all .15s ease;
+  }
+  .lt-filtro-btn:hover{border-color:var(--oro);}
+  .lt-filtro-btn.activo{
+    background:var(--tinta);
+    border-color:var(--tinta);
+    color:var(--blanco-calido);
+  }
+
+  /* --- riel de la línea de tiempo --- */
+  .lt-wrapper{
+    position:relative;
+    overflow-x:auto;
+    overflow-y:hidden;
+    padding:10px 4px 26px;
+    margin-bottom:20px;
+    -webkit-overflow-scrolling:touch;
+  }
+  .lt-eje{
+    position:absolute;
+    top:66px;
+    left:20px;
+    height:2px;
+    background:var(--linea);
+    z-index:0;
+  }
+  .lt-pista{
+    position:relative;
+    display:flex;
+    gap:0;
+    z-index:1;
+    padding-top:20px;
+  }
+  .lt-punto-wrap{
+    flex:0 0 auto;
+    width:150px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    cursor:pointer;
+    padding:0 6px;
+  }
+  .lt-fecha{
+    font-size:11.5px;
+    font-weight:700;
+    color:var(--terracota-osc);
+    margin-bottom:8px;
+    white-space:nowrap;
+    text-align:center;
+  }
+  .lt-nodo{
+    width:16px;height:16px;
+    border-radius:50%;
+    background:var(--blanco-calido);
+    border:2.5px solid var(--tinta-suave);
+    transition:all .18s ease;
+    flex-shrink:0;
+  }
+  .lt-punto-wrap:hover .lt-nodo{
+    border-color:var(--terracota);
+    transform:scale(1.15);
+  }
+  .lt-punto-wrap.activo .lt-nodo{
+    background:var(--terracota);
+    border-color:var(--terracota);
+    transform:scale(1.25);
+  }
+  .lt-titulo-hito{
+    font-size:12.5px;
+    font-weight:600;
+    text-align:center;
+    margin-top:10px;
+    line-height:1.35;
+    color:var(--tinta);
+    max-width:140px;
+  }
+  .lt-punto-wrap.oculto{display:none;}
+
+  /* --- panel de detalle --- */
+  .lt-detalle{
+    padding:26px 28px;
+    min-height:110px;
+  }
+  .lt-detalle-vacio{
+    color:var(--tinta-suave);
+    font-style:italic;
+    margin:0;
+    font-size:14.5px;
+  }
+  .lt-detalle-header{
+    display:flex;
+    align-items:baseline;
+    gap:12px;
+    flex-wrap:wrap;
+    margin-bottom:10px;
+  }
+  .lt-detalle-eyebrow{
+    font-size:12px;
+    font-weight:700;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--lapislazuli-osc);
+    background:rgba(44,90,115,0.08);
+    padding:3px 10px;
+    border-radius:10px;
+  }
+  .lt-detalle-fecha{
+    font-size:13.5px;
+    color:var(--tinta-suave);
+    font-weight:600;
+  }
+  .lt-detalle h3{
+    font-size:21px;
+    margin:0 0 10px;
+  }
+  .lt-detalle p.lt-desc{
+    font-size:15px;
+    line-height:1.65;
+    color:var(--tinta);
+    margin:0;
+  }
+</style>
+
+<style>
+  .inicio-hero{
+    padding:36px 0 28px;
+    max-width:720px;
+  }
+  .inicio-titulo{
+    font-size:clamp(28px, 4.2vw, 42px);
+    line-height:1.15;
+    margin:0 0 16px;
+  }
+  .inicio-sub{
+    font-size:16.5px;
+    line-height:1.65;
+    color:var(--tinta-suave);
+    margin:0;
+  }
+  .inicio-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(240px, 1fr));
+    gap:18px;
+    margin:8px 0 28px;
+  }
+  .inicio-card{
+    background:var(--blanco-calido);
+    border:1px solid var(--linea);
+    border-radius:14px;
+    padding:22px;
+    cursor:pointer;
+    transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+    display:flex;
+    flex-direction:column;
+    gap:4px;
+  }
+  .inicio-card:hover, .inicio-card:focus-visible{
+    transform:translateY(-3px);
+    box-shadow:var(--sombra-suave);
+    border-color:var(--oro);
+    outline:none;
+  }
+  .inicio-card-icono{
+    width:42px;height:42px;
+    border-radius:10px;
+    display:flex;align-items:center;justify-content:center;
+    margin-bottom:10px;
+  }
+  .inicio-card h3{
+    font-size:18px;
+    margin:0 0 6px;
+  }
+  .inicio-card p{
+    font-size:14px;
+    line-height:1.55;
+    color:var(--tinta-suave);
+    margin:0 0 14px;
+    flex-grow:1;
+  }
+  .inicio-card-cta{
+    font-size:13.5px;
+    font-weight:700;
+    color:var(--terracota-osc);
+  }
+  .inicio-nota{
+    border-left:3px solid var(--oro);
+    padding:12px 18px;
+    background:var(--papiro-osc);
+    border-radius:0 10px 10px 0;
+    font-size:14px;
+    color:var(--tinta-suave);
+  }
+  .inicio-nota p{margin:0;}
+  .inicio-nota strong{color:var(--tinta);}
+</style>
+
+<script>
+  // ---------- Router simple ----------
+  function irAVista(nombre){
+    document.querySelectorAll('.vista').forEach(v => v.classList.remove('activa'));
+    const destino = document.getElementById('vista-' + nombre);
+    if(destino) destino.classList.add('activa');
+    document.querySelectorAll('nav.pestañas button').forEach(b=>{
+      b.classList.toggle('activo', b.dataset.vista === nombre);
+    });
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+  document.getElementById('nav-pestañas').addEventListener('click', (e)=>{
+    const btn = e.target.closest('button[data-vista]');
+    if(btn) irAVista(btn.dataset.vista);
+  });
+</script>
+
+<script>
+/* =========================================================
+   LÍNEA DE TIEMPO
+   ========================================================= */
+const HITOS = [
+  {id:'patriarcas', epoca:'AT', fecha:'~s. XX-XIII a.C.', titulo:'Los patriarcas', desc:'Abraham, Isaac y Jacob: grupos nómadas semitas. Dios promete a Abraham descendencia, tierra y su propia cercanía: "Yo seré tu Dios". Dios empieza a formar su propio pueblo.'},
+  {id:'exodo', epoca:'AT', fecha:'~s. XIII a.C.', titulo:'Moisés y el Éxodo', desc:'Liberación de la esclavitud en Egipto mediante Moisés, las diez plagas y el paso del mar. El Éxodo simboliza la libertad frente a los poderes del mundo, la libertad personal y la libertad del pecado. La Pascua prefigura el sacrificio de Jesús y la Nueva Alianza en la Eucaristía.'},
+  {id:'alianza', epoca:'AT', fecha:'~s. XIII a.C.', titulo:'La Alianza del Sinaí', desc:'En el desierto, Dios se compromete a proteger a su pueblo; Israel responde con el cumplimiento del Decálogo, "el código de la libertad". El gesto de rociar al pueblo y al altar con sangre indica que "compartimos la misma sangre" con Dios.'},
+  {id:'monarquia', epoca:'AT', fecha:'1050-950 a.C.', titulo:'Saúl, David y Salomón', desc:'David logra la unidad política y establece la capital en Jerusalén. Salomón construye el Templo. A su muerte (932 a.C.) el reino se divide.'},
+  {id:'division', epoca:'AT', fecha:'932 a.C.', titulo:'División en dos reinos', desc:'Reino del Norte (Israel), más rico pero infiel; Reino del Sur (Judá), que mantiene la dinastía davídica.'},
+  {id:'caida-norte', epoca:'AT', fecha:'722 a.C.', titulo:'Caída del Reino del Norte', desc:'Israel cae en poder de los asirios; sus habitantes son deportados y su tierra repoblada, dando origen a Samaria.'},
+  {id:'destierro', epoca:'AT', fecha:'587 a.C.', titulo:'Destierro a Babilonia', desc:'Nabucodonosor arrasa Jerusalén y deporta a la parte más influyente de la sociedad judía. Comienza un destierro de cincuenta años.'},
+  {id:'reconstruccion', epoca:'AT', fecha:'539 a.C.', titulo:'Ciro y el regreso', desc:'El rey persa Ciro decreta la libertad de los judíos deportados. Comienza la reconstrucción del Templo y de la vida en Judá.'},
+  {id:'helenismo', epoca:'AT', fecha:'333-63 a.C.', titulo:'Helenismo, Macabeos y Roma', desc:'Alejandro Magno vence a los persas (333 a.C.); la persecución de Antíoco IV provoca la revuelta de los Macabeos; Roma interviene y entra en Jerusalén en el 63 a.C.'},
+  {id:'herodes', epoca:'NT', fecha:'37-4 a.C.', titulo:'Reinado de Herodes el Grande', desc:'Rey de Palestina bajo supervisión romana; construye el Templo (desde el 20 a.C.). Muere en el año 4 a.C. y su reino se divide entre sus tres hijos.'},
+  {id:'nacimiento', epoca:'NT', fecha:'~6 a.C.', titulo:'Nacimiento de Jesús', desc:'Nace en Nazaret bajo el reinado de Herodes el Grande. Vive allí la mayor parte de su vida, en el anonimato.'},
+  {id:'bautismo', epoca:'NT', fecha:'~27 d.C.', titulo:'Bautismo de Jesús', desc:'Juan lo bautiza en el Jordán; el Espíritu Santo desciende como paloma y una voz lo proclama "mi Hijo amado". Comienza su vida pública.'},
+  {id:'tentaciones', epoca:'NT', fecha:'~27 d.C.', titulo:'Tentaciones en el desierto', desc:'Cuarenta días de prueba; a diferencia de Adán e Israel, Jesús responde con obediencia total y confianza en el Padre.'},
+  {id:'reino', epoca:'NT', fecha:'~27-30 d.C.', titulo:'Anuncio del Reino de Dios', desc:'"El Reino de Dios está cerca": Jesús lo hace presente con parábolas, milagros, curaciones y comidas con los pecadores.'},
+  {id:'transfiguracion', epoca:'NT', fecha:'~30 d.C.', titulo:'Transfiguración', desc:'En lo alto de un monte, Jesús se transfigura ante Pedro, Santiago y Juan; aparecen Moisés y Elías, nuevamente el Padre confirma que Jesús es su Hijo y su Palabra. Anticipo de la gloria del Resucitado.'},
+  {id:'subida-jerusalen', epoca:'NT', fecha:'~30 d.C.', titulo:'Subida a Jerusalén', desc:'Tras la confesión de Pedro, Jesús anuncia su Pasión y decide subir a Jerusalén, consciente de que va hacia la muerte.'},
+  {id:'ultima-cena', epoca:'NT', fecha:'~30 d.C.', titulo:'La Última Cena', desc:'Cena pascual de despedida. Jesús vincula el Reino a su persona más allá de la muerte e instituye la Eucaristía con el pan y el vino. Refleja la prefiguración del sacrificio pascual, Jesús es el cordero que debe ser consumido por el nuevo Pueblo de Dios.'},
+  {id:'muerte', epoca:'NT', fecha:'~30 d.C.', titulo:'La muerte de Jesús', desc:'Crucificado como agitador para las autoridades romanas y como blasfemo para las autoridades religiosas. Dios entrega a su Hijo por amor.'},
+  {id:'resurreccion', epoca:'NT', fecha:'~30 d.C.', titulo:'La Resurrección', desc:'Al tercer día, Jesús resucita: sepulcro vacío y apariciones a los discípulos. Dios lo ratifica como Mesías glorioso y Señor.'},
+  {id:'ascension-pentecostes', epoca:'NT', fecha:'~30 d.C.', titulo:'Ascensión y Pentecostés', desc:'Jesús es exaltado ("sentado a la derecha del Padre") y envía el Espíritu Santo prometido, que impulsa la misión de los discípulos.'},
+  {id:'la-iglesia', epoca:'NT', fecha:'~30+ d.C.', titulo:'La Iglesia de Cristo', desc:'Los discípulos continúan la misión que Jesús les encomendó'},
+];
+
+const EPOCAS = [
+  {id:'todas', etiqueta:'Todas'},
+  {id:'AT', etiqueta:'Antiguo Testamento'},
+  {id:'NT', etiqueta:'Nuevo Testamento'},
+];
+
+let filtroActivo = 'todas';
+
+function iniciarLineaTiempo(){
+  const filtrosEl = document.getElementById('lt-filtros');
+  filtrosEl.innerHTML = EPOCAS.map(e =>
+    `<button class="lt-filtro-btn${e.id==='todas'?' activo':''}" data-epoca="${e.id}">${e.etiqueta}</button>`
+  ).join('');
+
+  filtrosEl.addEventListener('click', (e)=>{
+    const btn = e.target.closest('.lt-filtro-btn');
+    if(!btn) return;
+    filtroActivo = btn.dataset.epoca;
+    filtrosEl.querySelectorAll('.lt-filtro-btn').forEach(b=>b.classList.toggle('activo', b===btn));
+    aplicarFiltroLineaTiempo();
+  });
+
+  const pista = document.getElementById('lt-pista');
+  pista.innerHTML = HITOS.map(h => `
+    <div class="lt-punto-wrap" data-id="${h.id}" data-epoca="${h.epoca}" tabindex="0">
+      <span class="lt-fecha">${h.fecha}</span>
+      <div class="lt-nodo"></div>
+      <span class="lt-titulo-hito">${h.titulo}</span>
+    </div>
+  `).join('');
+
+  pista.addEventListener('click', (e)=>{
+    const wrap = e.target.closest('.lt-punto-wrap');
+    if(!wrap) return;
+    mostrarHito(wrap.dataset.id);
+  });
+  pista.addEventListener('keydown', (e)=>{
+    if(e.key !== 'Enter') return;
+    const wrap = e.target.closest('.lt-punto-wrap');
+    if(!wrap) return;
+    mostrarHito(wrap.dataset.id);
+  });
+
+  ajustarEjeAncho();
+  window.addEventListener('resize', ajustarEjeAncho);
+}
+
+function ajustarEjeAncho(){
+  const pista = document.getElementById('lt-pista');
+  const eje = document.getElementById('lt-eje');
+  eje.style.width = pista.scrollWidth + 'px';
+}
+
+function aplicarFiltroLineaTiempo(){
+  document.querySelectorAll('.lt-punto-wrap').forEach(w=>{
+    const mostrar = filtroActivo === 'todas' || w.dataset.epoca === filtroActivo;
+    w.classList.toggle('oculto', !mostrar);
+  });
+  ajustarEjeAncho();
+}
+
+function mostrarHito(id){
+  const hito = HITOS.find(h => h.id === id);
+  if(!hito) return;
+  document.querySelectorAll('.lt-punto-wrap').forEach(w=>{
+    w.classList.toggle('activo', w.dataset.id === id);
+  });
+  const epocaTexto = hito.epoca === 'AT' ? 'Antiguo Testamento' : 'Nuevo Testamento';
+  document.getElementById('lt-detalle').innerHTML = `
+    <div class="lt-detalle-header">
+      <span class="lt-detalle-eyebrow">${epocaTexto}</span>
+      <span class="lt-detalle-fecha">${hito.fecha}</span>
+    </div>
+    <h3>${hito.titulo}</h3>
+    <p class="lt-desc">${hito.desc}</p>
+  `;
+}
+
+iniciarLineaTiempo();
+</script>
+
+<script>
+/* =========================================================
+   MAPA INTERACTIVO
+   Esquema estilizado (no a escala real) de Egipto, el Sinaí
+   y Palestina, con los lugares mencionados en el documento.
+   viewBox 640 x 640
+   ========================================================= */
+const LUGARES = [
+  {id:'egipto', cat:'exodo', x:110, y:620, titulo:'Egipto', desc:'Allí los descendientes de Abraham se convirtieron en un gran pueblo y fueron sometidos a esclavitud. Desde allí Dios los libera por medio de Moisés.'},
+  {id:'mar-rojo', cat:'exodo', x:230, y:585, titulo:'Paso del mar Rojo', desc:'Israel se libera de los egipcios cruzando el mar: "Dios ha actuado portentosamente para liberar a su pueblo" (Ex 15).'},
+  {id:'sinai', cat:'exodo', x:270, y:595, titulo:'Monte Sinaí', desc:'Tras el Éxodo, el pueblo acampa al pie del Sinaí. Allí Dios se manifiesta entre truenos, relámpagos y fuego, y establece la Alianza con Moisés.'},
+  {id:'desierto', cat:'exodo', x:310, y:520, titulo:'El desierto', desc:'Los israelitas peregrinaron por el desierto durante su marcha hacia la Tierra Prometida, un pueblo nómada guiado por un "Dios peregrino".'},
+  {id:'canaan', cat:'exodo', x:360, y:360, titulo:'Canaán', desc:'La tierra prometida por Dios al pueblo de Israel.'},
+
+  {id:'jerusalen', cat:'israel', x:370, y:450, titulo:'Jerusalén', desc:'Ciudad de David, sede del Templo construido por Salomón. Centro religioso, económico y político de Israel, y lugar de la muerte y resurrección de Jesús. Capital del reino del sur, el reino de Judá.'},
+  {id:'samaria', cat:'israel', x:350, y:270, titulo:'Samaria', desc:'Tierra del antiguo Reino del Norte, repoblada tras la conquista asiria con extranjeros. Sus habitantes, los samaritanos, eran despreciados por los demás judíos.'},
+  {id:'galilea', cat:'israel', x:390, y:170, titulo:'Galilea', desc:'Región del norte donde Jesús vivió su vida oculta en Nazaret y desarrolló buena parte de su actividad pública, junto al lago de Genezaret.'},
+  {id:'jordan', cat:'israel', x:445, y:330, titulo:'Río Jordán', desc:'Límite oriental de Palestina. En sus aguas Juan bautizaba, y allí Jesús recibió el bautismo que inició su vida pública. Como dato interesante, la cuenca del Jordán es el punto más bajo en todo el planeta que no está cubierto por el mar (416m bajo el nivel del mar en su desembocadura).'},
+  {id:'mar-muerto', cat:'israel', x:400, y:510, titulo:'Mar Muerto', desc:'Llamado "mar de la Sal"; su altísimo contenido de sal impide toda vida en su interior. Marca el límite meridional de la depresión del Jordán.'},
+  {id:'nazaret', cat:'jesus', x:365, y:150, titulo:'Nazaret', desc:'Pueblo de Galilea donde Jesús vivió la mayor parte de su vida, en el anonimato, sometido a sus padres y "creciendo en sabiduría".'},
+  {id:'belen', cat:'jesus', x:370, y:460, titulo:'Belén', desc:'Región de Judea vinculada a la dinastía de David, de la que según la tradición evangélica procede el Mesías. Significa "casa del pan" en hebreo (bet lehem)'},
+  {id:'jerusalen', cat:'jesus', x:370, y:450, titulo:'Jerusalén', desc:'Ciudad de David, sede del Templo construido por Salomón. Centro religioso, económico y político de Israel, y lugar de la muerte y resurrección de Jesús. Capital del reino del sur, el reino de Judá.'},
+  {id:'jordan', cat:'jesus', x:445, y:330, titulo:'Río Jordán', desc:'Límite oriental de Palestina. En sus aguas Juan bautizaba, y allí Jesús recibió el bautismo que inició su vida pública. Como dato interesante, la cuenca del Jordán es el punto más bajo en todo el planeta que no está cubierto por el mar (416m bajo el nivel del mar en su desembocadura).'},
+  {id:'genezaret', cat:'jesus', x:432, y:145, titulo:'Lago de Genezaret', desc:'Lago de agua dulce también llamado mar de Galilea. Alrededor de él se desarrolló la primera parte de la actividad pública de Jesús.'},
+];
+
+const CATEGORIAS_MAPA = [
+  {id:'todas', etiqueta:'Todos los lugares'},
+  {id:'exodo', etiqueta:'El Éxodo'},
+  {id:'israel', etiqueta:'Israel / Palestina'},
+  {id:'jesus', etiqueta:'Vida de Jesús'},
+];
+
+let filtroMapaActivo = 'todas';
+
+function svgMapa(){
+  return `
+  <svg viewBox="0 0 640 760" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mapa esquemático de Egipto, el Sinaí y Palestina">
+
+    <!-- masa de agua: Mediterráneo -->
+    <path d="M0,0 L300,0 L270,140 L295,300 L260,460 L285,600 L260,760 L0,760 Z" fill="#E4EEF1" stroke="#BFD4DA" stroke-width="1"/>
+    <text x="70" y="90" class="mapa-etiqueta" fill="#5C7A85" font-style="italic" font-size="13">Mar</text>
+    <text x="70" y="106" class="mapa-etiqueta" fill="#5C7A85" font-style="italic" font-size="13">Mediterráneo</text>
+
+    <!-- Egipto -->
+    <path d="M0,470 L220,470 L270,600 L230,760 L0,760 Z" fill="#F0E4C8" stroke="#D8C79E" stroke-width="1"/>
+    <text x="60" y="700" class="mapa-etiqueta" font-size="16" font-weight="700">Egipto</text>
+
+    <!-- Sinaí -->
+    <path d="M220,470 L350,485 L340,590 L270,620 L230,600 Z" fill="#EDE0C4" stroke="#D8C79E" stroke-width="1"/>
+    <text x="235" y="555" class="mapa-etiqueta" font-size="11.5" fill="#8C7A4E">Península</text>
+    <text x="235" y="570" class="mapa-etiqueta" font-size="11.5" fill="#8C7A4E">del Sinaí</text>
+
+    <!-- Palestina / Canaán -->
+    <path d="M300,60 L470,90 L495,260 L480,420 L430,560 L400,640 L340,600 L320,460 L340,300 L295,140 Z" fill="#EAF0DD" stroke="#C7D6B4" stroke-width="1"/>
+
+    <!-- Galilea (zona, con etiqueta arriba a la izquierda del área para no chocar con marcadores) -->
+    <!-- text x="330" y="115" class="mapa-etiqueta" font-size="12" font-weight="700" fill="#5E6B3F">Galilea</text -->
+    <!-- Samaria -->
+    <!-- text x="330" y="270" class="mapa-etiqueta" font-size="12" font-weight="700" fill="#5E6B3F">Samaria</text -->
+    <!-- Judea -->
+    <text x="330" y="430" class="mapa-etiqueta" font-size="12" font-weight="700" fill="#5E6B3F">Judea</text>
+
+    <text x="340" y="90" class="mapa-etiqueta" font-size="15" font-weight="700">Palestina / Canaán</text>
+
+    <!-- Río Jordán -->
+    <path d="M430,155 C 420,220 415,300 410,380 C 405,430 400,470 395,510" fill="none" stroke="#7FA9C2" stroke-width="2.5" stroke-linecap="round"/>
+
+    <!-- Lago de Genezaret -->
+    <ellipse cx="432" cy="145" rx="11" ry="15" fill="#B7C9CE" stroke="#93AAB1" stroke-width="1"/>
+
+    <!-- Mar Muerto -->
+    <ellipse cx="400" cy="500" rx="14" ry="32" fill="#B7C9CE" stroke="#93AAB1" stroke-width="1"/>
+
+    <!-- Ruta del Éxodo (línea punteada) -->
+    <path d="M110,620 C 160,600 200,590 235,585 L 270, 595 L 310,520 L 360,360"
+      fill="none" stroke="#B5583A" stroke-width="2.2" stroke-dasharray="6 5" stroke-linecap="round" opacity="0.8"/>
+    <text x="130" y="640" class="mapa-etiqueta" font-size="10.5" fill="#8C3F27" font-style="italic">Ruta del Éxodo</text>
+
+    <!-- ===== Marcadores ===== -->
+    <g id="grupo-marcadores"></g>
+  </svg>`;
+}
+
+function iniciarMapa(){
+  const lienzo = document.getElementById('mapa-lienzo');
+  lienzo.innerHTML = svgMapa();
+
+  const grupo = lienzo.querySelector('#grupo-marcadores');
+  const colorPorCategoria = {exodo:'#B5583A', israel:'#2C5A73', jesus:'#5E6B3F'};
+
+  LUGARES.forEach(lugar => {
+    const color = colorPorCategoria[lugar.cat];
+    const g = document.createElementNS('http://www.w3.org/2000/svg','g');
+    g.setAttribute('class','mapa-marcador');
+    g.setAttribute('data-id', lugar.id);
+    g.setAttribute('data-cat', lugar.cat);
+    g.setAttribute('tabindex','0');
+
+    const alinearDerecha = lugar.x > 470;
+    const offsetX = alinearDerecha ? -10 : 10;
+    const anchorText = alinearDerecha ? 'end' : 'start';
+
+    g.innerHTML = `
+      <circle class="punto" cx="${lugar.x}" cy="${lugar.y}" r="6" fill="${color}" stroke="#FBF7EE" stroke-width="1.5"/>
+      <text x="${lugar.x + offsetX}" y="${lugar.y + 4}" text-anchor="${anchorText}" class="mapa-etiqueta">${lugar.titulo}</text>
+    `;
+    grupo.appendChild(g);
+  });
+
+  grupo.addEventListener('click', (e)=>{
+    const g = e.target.closest('.mapa-marcador');
+    if(!g) return;
+    mostrarLugar(g.dataset.id);
+  });
+  grupo.addEventListener('keydown', (e)=>{
+    if(e.key !== 'Enter') return;
+    const g = e.target.closest('.mapa-marcador');
+    if(!g) return;
+    mostrarLugar(g.dataset.id);
+  });
+
+  const filtrosEl = document.getElementById('mapa-filtros');
+  filtrosEl.innerHTML = CATEGORIAS_MAPA.map(c =>
+    `<button class="lt-filtro-btn${c.id==='todas'?' activo':''}" data-cat="${c.id}">${c.etiqueta}</button>`
+  ).join('');
+  filtrosEl.addEventListener('click', (e)=>{
+    const btn = e.target.closest('.lt-filtro-btn');
+    if(!btn) return;
+    filtroMapaActivo = btn.dataset.cat;
+    filtrosEl.querySelectorAll('.lt-filtro-btn').forEach(b=>b.classList.toggle('activo', b===btn));
+    aplicarFiltroMapa();
+  });
+}
+
+function aplicarFiltroMapa(){
+  document.querySelectorAll('.mapa-marcador').forEach(g=>{
+    const mostrar = filtroMapaActivo === 'todas' || g.dataset.cat === filtroMapaActivo;
+    g.classList.toggle('oculto', !mostrar);
+  });
+}
+
+function mostrarLugar(id){
+  const lugar = LUGARES.find(l => l.id === id);
+  if(!lugar) return;
+  document.querySelectorAll('.mapa-marcador').forEach(g=>{
+    g.classList.toggle('activo', g.dataset.id === id);
+  });
+  const etiquetas = {exodo:'El Éxodo', israel:'Israel / Palestina', jesus:'Vida de Jesús'};
+  document.getElementById('mapa-detalle').innerHTML = `
+    <span class="mapa-detalle-eyebrow">${etiquetas[lugar.cat]}</span>
+    <h3>${lugar.titulo}</h3>
+    <p class="mapa-desc">${lugar.desc}</p>
+  `;
+}
+
+iniciarMapa();
+</script>
+
+<script>
+/* =========================================================
+   MOTOR GENÉRICO DE CLASIFICACIÓN (drag & drop + tap-tap)
+   Reutilizado por "Clasificá los libros" y "AT o NT"
+   ========================================================= */
+function crearJuegoClasificacion(cfg){
+  // cfg: { idBandeja, idZonas, idMarcador, idFeedback, idVerificar, zonas:[{id,etiqueta}], items:[{id,texto,zona}] }
+  let seleccionActual = null;
+  let colocaciones = {}; // itemId -> zonaId
+  let verificado = false;
+
+  function barajar(arr){
+    const copia = [...arr];
+    for(let i = copia.length - 1; i > 0; i--){
+      const j = Math.floor(Math.random() * (i+1));
+      [copia[i], copia[j]] = [copia[j], copia[i]];
+    }
+    return copia;
+  }
+
+  function render(){
+    const bandeja = document.getElementById(cfg.idBandeja);
+    const zonasCont = document.getElementById(cfg.idZonas);
+
+    zonasCont.innerHTML = cfg.zonas.map(z => `
+      <div class="zona-drop" data-zona="${z.id}">
+        <h4 class="zona-titulo-click" data-zona-click="${z.id}">${z.etiqueta}</h4>
+        <div class="zona-fichas" data-zona-fichas="${z.id}"></div>
+      </div>
+    `).join('');
+
+    bandeja.innerHTML = '';
+    const itemsBarajados = barajar(cfg.items);
+
+    itemsBarajados.forEach(item => {
+      const ficha = document.createElement('div');
+      ficha.className = 'ficha-libro';
+      ficha.textContent = item.texto;
+      ficha.dataset.item = item.id;
+      ficha.draggable = true;
+      ficha.tabIndex = 0;
+      bandeja.appendChild(ficha);
+    });
+
+    colocaciones = {};
+    verificado = false;
+    seleccionActual = null;
+    document.getElementById(cfg.idFeedback).textContent = '';
+    document.getElementById(cfg.idFeedback).className = 'juego-feedback';
+    actualizarMarcador();
+    adjuntarEventos();
+  }
+
+  function actualizarMarcador(){
+    const total = cfg.items.length;
+    const correctas = verificado
+      ? cfg.items.filter(it => colocaciones[it.id] === it.zona).length
+      : Object.keys(colocaciones).length;
+    const marcador = document.getElementById(cfg.idMarcador);
+    if(verificado){
+      marcador.textContent = `${correctas} / ${total} correctos`;
+    } else {
+      marcador.textContent = `${correctas} / ${total} ubicados`;
+    }
+  }
+
+  function moverFichaAZona(itemId, zonaId){
+    const ficha = document.querySelector(`#${cfg.idBandeja} .ficha-libro[data-item="${itemId}"], #${cfg.idZonas} .ficha-libro[data-item="${itemId}"]`);
+    if(!ficha) return;
+    const destino = document.querySelector(`[data-zona-fichas="${zonaId}"]`);
+    destino.appendChild(ficha);
+    colocaciones[itemId] = zonaId;
+    ficha.classList.remove('seleccionada','correcta','incorrecta');
+    actualizarMarcador();
+  }
+
+  function devolverFichaABandeja(itemId){
+    const ficha = document.querySelector(`.ficha-libro[data-item="${itemId}"]`);
+    if(!ficha) return;
+    document.getElementById(cfg.idBandeja).appendChild(ficha);
+    delete colocaciones[itemId];
+    ficha.classList.remove('seleccionada','correcta','incorrecta');
+    actualizarMarcador();
+  }
+
+  function adjuntarEventos(){
+    const raiz = document.getElementById(cfg.idBandeja).closest('section');
+
+    // --- Drag & drop (desktop) ---
+    raiz.querySelectorAll('.ficha-libro').forEach(ficha=>{
+      ficha.addEventListener('dragstart', (e)=>{
+        e.dataTransfer.setData('text/plain', ficha.dataset.item);
+        ficha.classList.add('arrastrando');
+      });
+      ficha.addEventListener('dragend', ()=> ficha.classList.remove('arrastrando'));
+
+      // --- Tap-tap (accesible / móvil) ---
+      ficha.addEventListener('click', (e)=>{
+        if(verificado) return;
+        e.stopPropagation();
+
+        // Si ya hay una ficha seleccionada de la bandeja y tocás OTRA ficha
+        // que ya está colocada en una zona, interpretamos el toque como
+        // "soltar la seleccionada en esa misma zona".
+        const zonaDeEstaFicha = ficha.closest('.zona-drop');
+        if(seleccionActual && seleccionActual !== ficha.dataset.item && zonaDeEstaFicha){
+          moverFichaAZona(seleccionActual, zonaDeEstaFicha.dataset.zona);
+          seleccionActual = null;
+          raiz.querySelectorAll('.ficha-libro').forEach(f=>f.classList.remove('seleccionada'));
+          return;
+        }
+
+        if(seleccionActual === ficha.dataset.item){
+          ficha.classList.remove('seleccionada');
+          seleccionActual = null;
+          return;
+        }
+        raiz.querySelectorAll('.ficha-libro').forEach(f=>f.classList.remove('seleccionada'));
+        ficha.classList.add('seleccionada');
+        seleccionActual = ficha.dataset.item;
+      });
+    });
+
+    raiz.querySelectorAll('.zona-drop').forEach(zona=>{
+      zona.addEventListener('dragover', (e)=>{ e.preventDefault(); zona.classList.add('sobrevuelo'); });
+      zona.addEventListener('dragleave', ()=> zona.classList.remove('sobrevuelo'));
+      zona.addEventListener('drop', (e)=>{
+        e.preventDefault();
+        zona.classList.remove('sobrevuelo');
+        if(verificado) return;
+        const itemId = e.dataTransfer.getData('text/plain');
+        if(itemId) moverFichaAZona(itemId, zona.dataset.zona);
+      });
+      zona.addEventListener('click', ()=>{
+        if(verificado) return;
+        if(!seleccionActual) return;
+        moverFichaAZona(seleccionActual, zona.dataset.zona);
+        seleccionActual = null;
+      });
+    });
+
+    const bandeja = document.getElementById(cfg.idBandeja);
+    bandeja.addEventListener('dragover', (e)=> e.preventDefault());
+    bandeja.addEventListener('drop', (e)=>{
+      e.preventDefault();
+      if(verificado) return;
+      const itemId = e.dataTransfer.getData('text/plain');
+      if(itemId) devolverFichaABandeja(itemId);
+    });
+    bandeja.addEventListener('click', (e)=>{
+      if(verificado) return;
+      if(!seleccionActual) return;
+      if(e.target.closest('.ficha-libro')) return;
+      devolverFichaABandeja(seleccionActual);
+      seleccionActual = null;
+    });
+  }
+
+  function verificar(){
+    const total = cfg.items.length;
+    const colocados = Object.keys(colocaciones).length;
+    if(colocados < total){
+      const feedback = document.getElementById(cfg.idFeedback);
+      feedback.textContent = `Te faltan ${total - colocados} elemento(s) por ubicar.`;
+      feedback.className = 'juego-feedback falta';
+      return;
+    }
+    verificado = true;
+    let correctas = 0;
+    cfg.items.forEach(item=>{
+      const ficha = document.querySelector(`.ficha-libro[data-item="${item.id}"]`);
+      if(!ficha) return;
+      if(colocaciones[item.id] === item.zona){
+        ficha.classList.add('correcta');
+        correctas++;
+      } else {
+        ficha.classList.add('incorrecta');
+      }
+    });
+    actualizarMarcador();
+    const feedback = document.getElementById(cfg.idFeedback);
+    if(correctas === total){
+      feedback.textContent = '¡Perfecto! Clasificaste todos los elementos correctamente.';
+      feedback.className = 'juego-feedback ok';
+    } else {
+      feedback.textContent = `Tenés ${correctas} de ${total} correctos. Las fichas marcadas en naranja no están en su sección — probá moverlas.`;
+      feedback.className = 'juego-feedback falta';
+    }
+  }
+
+  render();
+  document.getElementById(cfg.idVerificar).onclick = verificar;
+
+  return { reiniciar: render };
+}
+
+/* ---------- Datos: Clasificá los libros — Antiguo Testamento (46 libros) ---------- */
+const ZONAS_LIBROS_AT = [
+  {id:'pentateuco', etiqueta:'Pentateuco'},
+  {id:'historicos', etiqueta:'Históricos y narrativos'},
+  {id:'sapienciales', etiqueta:'Sapienciales y poéticos'},
+  {id:'profeticos', etiqueta:'Proféticos'},
+];
+const ITEMS_LIBROS_AT = [
+  // Pentateuco (5)
+  {id:'genesis', texto:'Génesis', zona:'pentateuco'},
+  {id:'exodo-l', texto:'Éxodo', zona:'pentateuco'},
+  {id:'levitico', texto:'Levítico', zona:'pentateuco'},
+  {id:'numeros', texto:'Números', zona:'pentateuco'},
+  {id:'deuteronomio', texto:'Deuteronomio', zona:'pentateuco'},
+  // Históricos y narrativos (16, incluye deuterocanónicos Tobías, Judit, 1-2 Macabeos)
+  {id:'josue', texto:'Josué', zona:'historicos'},
+  {id:'jueces', texto:'Jueces', zona:'historicos'},
+  {id:'samuel1', texto:'1 Samuel', zona:'historicos'},
+  {id:'samuel2', texto:'2 Samuel', zona:'historicos'},
+  {id:'reyes1', texto:'1 Reyes', zona:'historicos'},
+  {id:'reyes2', texto:'2 Reyes', zona:'historicos'},
+  {id:'cronicas1', texto:'1 Crónicas', zona:'historicos'},
+  {id:'cronicas2', texto:'2 Crónicas', zona:'historicos'},
+  {id:'esdras', texto:'Esdrás', zona:'historicos'},
+  {id:'nehemias', texto:'Nehemías', zona:'historicos'},
+  {id:'rut', texto:'Rut', zona:'historicos'},
+  {id:'tobias', texto:'Tobías', zona:'historicos'},
+  {id:'judit', texto:'Judit', zona:'historicos'},
+  {id:'ester', texto:'Ester', zona:'historicos'},
+  {id:'macabeos1', texto:'1 Macabeos', zona:'historicos'},
+  {id:'macabeos2', texto:'2 Macabeos', zona:'historicos'},
+  // Sapienciales y poéticos (7, incluye deuterocanónicos Sabiduría y Eclesiástico)
+  {id:'job', texto:'Job', zona:'sapienciales'},
+  {id:'salmos', texto:'Salmos', zona:'sapienciales'},
+  {id:'proverbios', texto:'Proverbios', zona:'sapienciales'},
+  {id:'qohelet', texto:'Qohelet (Eclesiastés)', zona:'sapienciales'},
+  {id:'cantar', texto:'Cantar de los Cantares', zona:'sapienciales'},
+  {id:'sabiduria', texto:'Sabiduría', zona:'sapienciales'},
+  {id:'siracida', texto:'Sirácida (Eclesiástico)', zona:'sapienciales'},
+  // Proféticos (18, incluye deuterocanónico Baruc)
+  {id:'isaias', texto:'Isaías', zona:'profeticos'},
+  {id:'jeremias', texto:'Jeremías', zona:'profeticos'},
+  {id:'lamentaciones', texto:'Lamentaciones', zona:'profeticos'},
+  {id:'baruc', texto:'Baruc', zona:'profeticos'},
+  {id:'ezequiel', texto:'Ezequiel', zona:'profeticos'},
+  {id:'daniel', texto:'Daniel', zona:'profeticos'},
+  {id:'oseas', texto:'Oseas', zona:'profeticos'},
+  {id:'joel', texto:'Joel', zona:'profeticos'},
+  {id:'amos', texto:'Amós', zona:'profeticos'},
+  {id:'abdias', texto:'Abdías', zona:'profeticos'},
+  {id:'jonas', texto:'Jonás', zona:'profeticos'},
+  {id:'miqueas', texto:'Miqueas', zona:'profeticos'},
+  {id:'nahum', texto:'Nahúm', zona:'profeticos'},
+  {id:'habacuc', texto:'Habacuc', zona:'profeticos'},
+  {id:'sofonias', texto:'Sofonías', zona:'profeticos'},
+  {id:'ageo', texto:'Ageo', zona:'profeticos'},
+  {id:'zacarias', texto:'Zacarías', zona:'profeticos'},
+  {id:'malaquias', texto:'Malaquías', zona:'profeticos'},
+];
+
+/* ---------- Datos: Clasificá los libros — Nuevo Testamento (27 libros) ---------- */
+const ZONAS_LIBROS_NT = [
+  {id:'sinopticos', etiqueta:'Evangelios sinópticos'},
+  {id:'paulinos', etiqueta:'Escritos paulinos'},
+  {id:'joanicos', etiqueta:'Escritos joánicos'},
+  {id:'otros-nt', etiqueta:'Cartas católicas y otros libros'},
+];
+const ITEMS_LIBROS_NT = [
+  // Evangelios sinópticos (3)
+  {id:'mateo', texto:'Mateo', zona:'sinopticos'},
+  {id:'marcos', texto:'Marcos', zona:'sinopticos'},
+  {id:'lucas', texto:'Lucas', zona:'sinopticos'},
+  // Escritos paulinos (13)
+  {id:'romanos', texto:'Romanos', zona:'paulinos'},
+  {id:'corintios1', texto:'1 Corintios', zona:'paulinos'},
+  {id:'corintios2', texto:'2 Corintios', zona:'paulinos'},
+  {id:'galatas', texto:'Gálatas', zona:'paulinos'},
+  {id:'efesios', texto:'Efesios', zona:'paulinos'},
+  {id:'filipenses', texto:'Filipenses', zona:'paulinos'},
+  {id:'colosenses', texto:'Colosenses', zona:'paulinos'},
+  {id:'tesalonicenses1', texto:'1 Tesalonicenses', zona:'paulinos'},
+  {id:'tesalonicenses2', texto:'2 Tesalonicenses', zona:'paulinos'},
+  {id:'timoteo1', texto:'1 Timoteo', zona:'paulinos'},
+  {id:'timoteo2', texto:'2 Timoteo', zona:'paulinos'},
+  {id:'tito', texto:'Tito', zona:'paulinos'},
+  {id:'filemon', texto:'Filemón', zona:'paulinos'},
+  // Escritos joánicos (5)
+  {id:'juan-ev', texto:'Evangelio de Juan', zona:'joanicos'},
+  {id:'juan1', texto:'1 Juan', zona:'joanicos'},
+  {id:'juan2', texto:'2 Juan', zona:'joanicos'},
+  {id:'juan3', texto:'3 Juan', zona:'joanicos'},
+  {id:'apocalipsis', texto:'Apocalipsis', zona:'joanicos'},
+  // Hechos, Hebreos y cartas católicas (6)
+  {id:'hechos', texto:'Hechos de los Apóstoles', zona:'otros-nt'},
+  {id:'hebreos', texto:'Hebreos', zona:'otros-nt'},
+  {id:'santiago', texto:'Santiago', zona:'otros-nt'},
+  {id:'pedro1', texto:'1 Pedro', zona:'otros-nt'},
+  {id:'pedro2', texto:'2 Pedro', zona:'otros-nt'},
+  {id:'judas', texto:'Judas', zona:'otros-nt'},
+];
+
+let juegoLibros = null;
+let testamentoActivo = 'AT';
+
+function datosTestamento(t){
+  return t === 'AT'
+    ? {zonas: ZONAS_LIBROS_AT, items: ITEMS_LIBROS_AT, desc:'Arrastra cada libro hacia la sección del Antiguo Testamento a la que pertenece. También puedes tocar un libro y luego tocar la sección de destino.'}
+    : {zonas: ZONAS_LIBROS_NT, items: ITEMS_LIBROS_NT, desc:'Arrastra cada libro hacia la sección del Nuevo Testamento a la que pertenece. También puedes tocar un libro y luego tocar la sección de destino.'};
+}
+
+function iniciarJuegoLibros(){
+  const datos = datosTestamento(testamentoActivo);
+  document.getElementById('jl-descripcion').textContent = datos.desc;
+  juegoLibros = crearJuegoClasificacion({
+    idBandeja:'jl-bandeja', idZonas:'jl-zonas', idMarcador:'jl-marcador',
+    idFeedback:'jl-feedback', idVerificar:'jl-verificar',
+    zonas: datos.zonas, items: datos.items,
+  });
+}
+function reiniciarJuegoLibros(){ juegoLibros.reiniciar(); }
+function verificarJuegoLibros(){ /* asignado dinámicamente dentro de crearJuegoClasificacion */ }
+
+document.getElementById('jl-selector-testamento').addEventListener('click', (e)=>{
+  const btn = e.target.closest('.jl-test-btn');
+  if(!btn) return;
+  testamentoActivo = btn.dataset.testamento;
+  document.querySelectorAll('.jl-test-btn').forEach(b=>b.classList.toggle('activo', b===btn));
+  iniciarJuegoLibros();
+});
+
+iniciarJuegoLibros();
+
+/* ---------- Datos: ¿Antiguo o Nuevo Testamento? ---------- */
+const ZONAS_TESTAMENTOS = [
+  {id:'AT', etiqueta:'Antiguo Testamento'},
+  {id:'NT', etiqueta:'Nuevo Testamento'},
+];
+const ITEMS_PROTAGONISTAS = [
+  {id:'abraham', texto:'Abraham', zona:'AT'},
+  {id:'moises', texto:'Moisés', zona:'AT'},
+  {id:'david', texto:'David', zona:'AT'},
+  {id:'salomon', texto:'Salomón', zona:'AT'},
+  {id:'isaias-p', texto:'Isaías', zona:'AT'},
+  {id:'jeremias-p', texto:'Jeremías', zona:'AT'},
+  {id:'noe', texto:'Noé', zona:'AT'},
+  {id:'jacob', texto:'Jacob', zona:'AT'},
+  {id:'jesus-p', texto:'Jesús de Nazaret', zona:'NT'},
+  {id:'pedro', texto:'Pedro', zona:'NT'},
+  {id:'pablo', texto:'Pablo', zona:'NT'},
+  {id:'juan-bautista', texto:'Juan Bautista', zona:'NT'},
+  {id:'juan-evangelista', texto:'Juan (evangelista)', zona:'NT'},
+  {id:'maria', texto:'María', zona:'NT'},
+  {id:'poncio-pilato', texto:'Poncio Pilato', zona:'NT'},
+  {id:'herodes-p', texto:'Herodes el Grande', zona:'NT'},
+  {id:'simeon', texto:'Simeón', zona:'NT'},
+  {id:'arquelao', texto:'Arquelao', zona:'NT'},
+  {id:'rut', texto:'Rut', zona:'AT'},
+  {id:'aaron', texto:'Aarón', zona:'AT'},
+  {id:'isaac', texto:'Isaac', zona:'AT'},
+  {id:'isabel', texto:'Isabel', zona:'NT'},
+  {id:'tobias', texto:'Tobías', zona:'AT'},
+  {id:'judas_mac', texto:'Judas Macabeo', zona:'AT'},
+  {id:'judas_tad', texto:'Judas Tadeo', zona:'NT'},
+  {id:'daniel', texto:'Daniel', zona:'AT'},
+  {id:'abel', texto:'Abel', zona:'AT'},
+  {id:'josue', texto:'Josué', zona:'AT'},
+];
+
+let juegoProtagonistas = null;
+function iniciarJuegoProtagonistas(){
+  juegoProtagonistas = crearJuegoClasificacion({
+    idBandeja:'jp-bandeja', idZonas:'jp-zonas', idMarcador:'jp-marcador',
+    idFeedback:'jp-feedback', idVerificar:'jp-verificar',
+    zonas: ZONAS_TESTAMENTOS, items: ITEMS_PROTAGONISTAS,
+  });
+}
+function reiniciarJuegoProtagonistas(){ juegoProtagonistas.reiniciar(); }
+function verificarJuegoProtagonistas(){ /* asignado dinámicamente */ }
+
+iniciarJuegoProtagonistas();
+</script>
+
+<script>
+/* =========================================================
+   SEMANA SANTA — línea de tiempo vertical
+
+   CÓMO AGREGAR LAS IMÁGENES
+   -------------------------
+   Cada hito tiene un campo "imagen". Mientras esté vacío se dibuja un
+   recuadro que dice "Imagen pendiente", así que podés ir completando
+   de a una sin romper nada.
+
+   Con archivo local (dejá el HTML y la carpeta juntos):
+     imagen: 'imagenes/05-ultima-cena.jpg',
+
+   Con URL:
+     imagen: 'https://ejemplo.com/archivo.jpg',
+
+   ========================================================= */
+
+const DIAS_SEMANA_SANTA = [
+  {
+    id:'ramos', etiqueta:'Domingo de Ramos', sub:'Jesús entra en la ciudad',
+    hitos:[
+      {titulo:'Entrada mesiánica en Jerusalén',
+       desc:'Jesús entra montado en un asno y la gente lo aclama tendiendo mantos y ramos. El gesto es deliberadamente mesiánico, pero elige el animal de la paz y no el caballo del conquistador.',
+       cita:'Mt 21,1-11; Mc 11,1-11',
+       imagen:'imagenes/01-entrada-jerusalen.jpg'},
+    ]
+  },
+  {
+    id:'lunes', etiqueta:'Lunes', sub:'El gesto en el Templo',
+    hitos:[
+      {titulo:'Expulsión de los comerciantes del Templo',
+       desc:'Jesús vuelca las mesas de los cambistas y los puestos de los vendedores. Es una acción simbólica al modo de los profetas: no rechaza el culto, sino un sistema que impide una relación digna con Dios. Fue visto como lo más grave que hizo contra las instituciones judías, y terminó siendo la acusación definitiva en el juicio.',
+       cita:'Mc 11,15-18; Is 56,7',
+       imagen:'imagenes/02-expulsion-templo.jpg'},
+    ]
+  },
+  {
+    id:'martes', etiqueta:'Martes', sub:'Enseñanza y controversias',
+    hitos:[
+      {titulo:'Discusiones en el Templo',
+       desc:'Jesús enseña y responde a las preguntas con que intentan comprometerlo, entre ellas la del tributo al César. Pronuncia también la parábola de los arrendatarios criminales, que anticipa su propia suerte.',
+       cita:'Mc 12,1-17',
+       imagen:'imagenes/03-tributo-moneda.jpg'},
+    ]
+  },
+  {
+    id:'miercoles', etiqueta:'Miércoles', sub:'La decisión de entregarlo',
+    hitos:[
+      {titulo:'Conspiración del Sanedrín y traición de Judas',
+       desc:'Las autoridades buscan el modo de prenderlo sin provocar un tumulto durante la fiesta. Judas se ofrece a entregarlo por dinero.',
+       cita:'Mt 26,3-5.14-16',
+       entrega:'Judas entrega a Jesús',
+       imagen:'imagenes/04-pacto-judas.jpg'},
+    ]
+  },
+  {
+    id:'jueves', etiqueta:'Jueves Santo', sub:'La cena de despedida y el prendimiento',
+    hitos:[
+      {titulo:'La Última Cena y la Eucaristía',
+       desc:'Según los sinópticos es la cena pascual. Jesús parte el pan y ofrece el cáliz con palabras que dan a su muerte un valor salvador: vincula el Reino a su persona más allá de la muerte y sella la nueva alianza en su sangre.',
+       cita:'Mc 14,22-25; Lc 22,16-18; 1 Cor 11,23-25',
+       imagen:'imagenes/05-ultima-cena.jpg'},
+      {titulo:'El lavatorio de los pies',
+       desc:'Juan no narra la institución de la Eucaristía y en su lugar cuenta este gesto. Lavar los pies era tarea de siervos: Jesús se pone en ese lugar y convierte la hospitalidad en signo de su entrega sin reservas. Pedro no lo entiende; lo entenderá «más tarde».',
+       cita:'Jn 13,1-15',
+       imagen:'imagenes/06-lavatorio-pies.jpg'},
+      {titulo:'Oración en Getsemaní',
+       desc:'En el huerto, Jesús pide que pase de él ese cáliz y acepta la voluntad del Padre. Los discípulos se duermen.',
+       cita:'Mc 14,32-42',
+       imagen:'imagenes/07-oracion-huerto.jpg'},
+      {titulo:'El prendimiento',
+       desc:'Judas lo señala con un beso y la partida armada lo detiene. Los discípulos huyen.',
+       cita:'Mc 14,43-50',
+       entrega:'Judas lo entrega a los sumos sacerdotes',
+       imagen:'imagenes/08-prendimiento.jpg'},
+    ]
+  },
+  {
+    id:'viernes', etiqueta:'Viernes Santo', sub:'Los dos procesos, la cruz y el sepulcro',
+    hitos:[
+      {titulo:'Proceso ante el Sanedrín: un blasfemo',
+       desc:'Ante el sumo sacerdote, Jesús responde que él es el Mesías. La acusación de blasfemia por apropiarse de una autoridad que solo corresponde a Dios es el motivo de fondo: para quienes no se abrieron a la cercanía de Dios en Jesús, él se había puesto en el puesto de Dios.',
+       cita:'Mc 14,55-64; Jn 19,7',
+       entrega:'Los sumos sacerdotes lo entregan a Pilato',
+       imagen:'imagenes/09-ante-caifas.jpg'},
+      {titulo:'Las negaciones de Pedro',
+       desc:'Mientras se desarrolla el proceso, Pedro niega tres veces conocerlo y luego llora al recordar el anuncio de Jesús.',
+       cita:'Mc 14,66-72',
+       imagen:'imagenes/10-negacion-pedro.jpg'},
+      {titulo:'Proceso ante Pilato: un agitador',
+       desc:'El Sanedrín lo denuncia ante el gobernador romano como rebelde con intenciones de hacerse rey, desplazando al César. La falta de acuerdo sobre la inscripción de la cruz muestra que los romanos no entendían bien las acusaciones.',
+       cita:'Jn 18,28-19,16; Lc 23,2',
+       entrega:'Pilato lo entrega a los soldados',
+       imagen:'imagenes/11-ante-pilato.jpg'},
+      {titulo:'Camino al Calvario',
+       desc:'Jesús lleva la cruz hasta el lugar del suplicio, como era propio de la crucifixión romana. Simón de Cirene es obligado a ayudarlo.',
+       cita:'Lc 23,26-32; Mc 15,21',
+       imagen:'imagenes/12-camino-calvario.jpg'},
+      {titulo:'Crucifixión y muerte',
+       desc:'Muere crucificado a las puertas de Jerusalén, con el suplicio reservado a los agitadores políticos. En su muerte confluyen tres libertades: la de Dios, que mantiene la primacía; la de Jesús, unido filialmente al designio del Padre; y la de los representantes de Israel y del poder romano.',
+       cita:'Mc 15,22-39; Is 53',
+       entrega:'Dios entrega a su Hijo y el Hijo se entrega a sí mismo',
+       imagen:'imagenes/13-crucifixion.jpg'},
+      {titulo:'La sepultura',
+       desc:'José de Arimatea pide el cuerpo y lo deposita en un sepulcro nuevo, tallado en la roca, antes de que comience el sábado.',
+       cita:'Jn 19,38-42; Mc 15,42-47',
+       imagen:'imagenes/14-sepultura.jpg'},
+    ]
+  },
+  {
+    id:'sabado', etiqueta:'Sábado Santo', sub:'El silencio',
+    hitos:[
+      {titulo:'El sepulcro sellado',
+       desc:'Día de descanso sabático. El sepulcro queda sellado y custodiado. Es el tiempo del silencio, entre la muerte y la Pascua.',
+       cita:'Mt 27,62-66',
+       imagen:'imagenes/15-sepulcro-sellado.jpg'},
+    ]
+  },
+  {
+    id:'pascua', etiqueta:'Domingo de Pascua', sub:'La Resurrección',
+    hitos:[
+      {titulo:'El sepulcro vacío',
+       desc:'Al amanecer, las mujeres encuentran la piedra removida y el sepulcro vacío. Pedro y el otro discípulo corren a comprobarlo.',
+       cita:'Jn 20,1-10; Mc 16,1-8',
+       imagen:'imagenes/16-sepulcro-vacio.jpg'},
+      {titulo:'Las apariciones del Resucitado',
+       desc:'Jesús se aparece a los discípulos: en el camino de Emaús, en el cenáculo, a los Apóstoles. El cambio radical en la conducta de aquellos hombres que habían huido es el testimonio más elocuente de que algo realmente ocurrió. Dios lo ratifica como Mesías glorioso y Señor.',
+       cita:'Lc 24,13-35; Jn 20,19-29; 1 Cor 15,3-8',
+       imagen:'imagenes/17-emaus.jpg'},
+    ]
+  },
+];
+
+let filtroSemanaSanta = 'todos';
+
+function figuraHito(h){
+  if(h.imagen){
+    return `<img src="${h.imagen}" alt="${h.titulo}" loading="lazy">`;
+  }
+  return `<div class="ss-placeholder">
+      <strong>Imagen pendiente</strong>
+    </div>`;
+}
+
+function iniciarSemanaSanta(){
+  const filtrosEl = document.getElementById('ss-filtros');
+  const opciones = [{id:'todos', etiqueta:'Toda la semana'}]
+    .concat(DIAS_SEMANA_SANTA.map(d => ({id:d.id, etiqueta:d.etiqueta})));
+  filtrosEl.innerHTML = opciones.map(o =>
+    `<button class="lt-filtro-btn${o.id==='todos'?' activo':''}" data-dia="${o.id}">${o.etiqueta}</button>`
+  ).join('');
+  filtrosEl.addEventListener('click', (e)=>{
+    const btn = e.target.closest('.lt-filtro-btn');
+    if(!btn) return;
+    filtroSemanaSanta = btn.dataset.dia;
+    filtrosEl.querySelectorAll('.lt-filtro-btn').forEach(b=>b.classList.toggle('activo', b===btn));
+    document.querySelectorAll('.ss-dia').forEach(d=>{
+      const mostrar = filtroSemanaSanta === 'todos' || d.dataset.dia === filtroSemanaSanta;
+      d.classList.toggle('oculto', !mostrar);
+    });
+  });
+
+  document.getElementById('ss-timeline').innerHTML = DIAS_SEMANA_SANTA.map(dia => `
+    <div class="ss-dia" data-dia="${dia.id}">
+      <h3 class="ss-dia-etiqueta">${dia.etiqueta}</h3>
+      <p class="ss-dia-sub">${dia.sub}</p>
+      ${dia.hitos.map((h, i) => `
+        <article class="ss-hito">
+          <button class="ss-hito-toggle" aria-expanded="false" aria-controls="ss-c-${dia.id}-${i}">
+            <span class="ss-hito-titulo">${h.titulo}</span>
+            <span class="ss-hito-flecha">▾</span>
+          </button>
+          <div class="ss-hito-contenido" id="ss-c-${dia.id}-${i}" hidden>
+            <div class="ss-hito-figura">${figuraHito(h)}</div>
+            <div class="ss-hito-cuerpo">
+              <p>${h.desc}</p>
+              <div class="ss-meta">
+                <span class="ss-cita">${h.cita}</span>
+                ${h.entrega ? `<span class="ss-entrega">${h.entrega}</span>` : ''}
+              </div>
+              </div>
+          </div>
+        </article>
+      `).join('')}
+    </div>
+  `).join('');
+
+  const toggle = document.getElementById('ss-aviso-toggle');
+  const cuerpo = document.getElementById('ss-aviso-cuerpo');
+  toggle.onclick = ()=>{
+    const abierto = toggle.getAttribute('aria-expanded') === 'true';
+    toggle.setAttribute('aria-expanded', String(!abierto));
+    cuerpo.hidden = abierto;
+  };
+
+  // Cada hito se abre y se cierra de forma independiente
+  document.getElementById('ss-timeline').onclick = (e)=>{
+    const btn = e.target.closest('.ss-hito-toggle');
+    if(!btn) return;
+    const contenido = document.getElementById(btn.getAttribute('aria-controls'));
+    if(!contenido) return;
+    const abierto = btn.getAttribute('aria-expanded') === 'true';
+    btn.setAttribute('aria-expanded', String(!abierto));
+    contenido.hidden = abierto;
+  };
+}
+
+iniciarSemanaSanta();
+</script>
+
+</body>
+</html>
